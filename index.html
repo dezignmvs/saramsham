@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saramsham Header</title>
+    
+    <!-- Navin Fonts (Google Fonts & Fontshare) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@100..800&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#164e87', // Blue match from the website
+                            dark: '#0f3a68', // Darker blue for hover states
+                            topbar: '#f3f4f6' // Light gray for the top bar
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', '"Anek Malayalam"', 'system-ui', '-apple-system', 'sans-serif'], 
+                        clash: ['"Clash Grotesk"', 'sans-serif'], 
+                        malayalam: ['"Anek Malayalam"', 'sans-serif'], 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sidebar transition utilities */
+        .sidebar-overlay { transition: opacity 0.3s ease-in-out; }
+        .sidebar-panel { transition: transform 0.3s ease-in-out; }
+        /* Dropdown invisible bridge for smoother hover */
+        .dropdown-content::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+        }
+        /* Scale down the website for a better fit */
+        html { font-size: 13px; }
+    </style>
+</head>
+<body class="bg-slate-50 antialiased font-sans overflow-x-hidden select-none" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
+
+    <!-- MAIN WEBSITE WRAPPER -->
+    <div id="main-site">
+        <!-- Header Container -->
+        <header class="w-full flex flex-col relative z-20">
+            
+            <!-- Top Information Bar - Hidden on mobile screens -->
+            <div class="hidden sm:block w-full bg-[#f0f0f0] border-b border-gray-200">
+                <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-10 flex justify-between items-center text-[0.8rem] text-brand-blue font-medium">
+                    
+                    <!-- Left: Dates -->
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-1.5 cursor-default whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="english-date">Loading...</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 cursor-default whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="hijri-date">Loading...</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Language Selector -->
+                    <div class="flex items-center h-full">
+                        <div class="h-4 w-px bg-gray-300 mr-4"></div>
+                        <div class="flex items-center space-x-1.5 cursor-pointer hover:text-brand-dark transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                            </svg>
+                            <span class="font-malayalam text-[0.95rem] mb-0.5">മലയാളം</span>
+                            <svg class="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Floating Navbar Area -->
+            <div class="w-full px-4 sm:px-6 lg:px-8 py-4 lg:py-6">
+                <nav class="max-w-[1400px] mx-auto bg-white rounded-xl md:rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between px-4 lg:px-6 py-2 lg:py-3 transition-all">
+                    
+                    <!-- Left: Logo & Branding -->
+                    <a href="index.html" class="flex items-center group decoration-transparent flex-shrink-0">
+                        <img src="https://res.cloudinary.com/da6fjyirm/image/upload/v1778573745/saramshham_gcqtxd.png" alt="Saramsham - Bi-Monthly Campus Magazine" class="h-10 sm:h-12 lg:h-14 w-auto object-contain group-hover:opacity-90 transition-opacity">
+                    </a>
+
+                    <!-- Right: Desktop Navigation Links -->
+                    <div class="hidden lg:flex flex-1 items-center justify-end pl-8">
+                        
+                        <div class="flex items-center space-x-5 xl:space-x-7 text-[0.75rem] xl:text-[0.8rem] font-bold text-brand-blue tracking-wide mr-6" id="desktop-dynamic-nav">
+                            
+                            <!-- Dynamic items will be injected here -->
+
+                            <!-- Dropdown: About Us (Contains Contact Us & Admin) -->
+                            <div class="relative group py-2">
+                                <a href="#" class="flex items-center hover:text-brand-dark transition-colors cursor-pointer">
+                                    About Us
+                                </a>
+                                <div class="dropdown-content absolute top-full right-0 bg-white shadow-lg min-w-[180px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform translate-y-2 group-hover:translate-y-0 rounded-lg border border-gray-100 overflow-hidden">
+                                    <ul class="py-2 text-gray-700 font-bold text-[0.8rem] tracking-wide">
+                                        <li><a href="#" class="block px-6 py-3 border-b border-gray-50 hover:bg-slate-50 hover:text-brand-blue transition-colors uppercase">Contact Us</a></li>
+                                        <li><button onclick="openPasscodeModal()" class="w-full text-left px-6 py-3 hover:bg-slate-50 hover:text-brand-blue transition-colors uppercase cursor-pointer">Admin</button></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Vertical Divider -->
+                        <div class="h-6 w-px bg-gray-200 mr-6"></div>
+
+                        <!-- Desktop Search Bar -->
+                        <div class="relative flex items-center">
+                            <div id="desktop-search-wrapper" class="flex items-center rounded-full transition-all duration-300 bg-transparent border border-transparent">
+                                <input type="text" id="desktop-search-input" placeholder="Search..." class="w-0 transition-all duration-300 py-2 px-0 text-sm text-gray-800 bg-transparent focus:outline-none opacity-0 pointer-events-none rounded-l-full">
+                                <button id="desktop-search-btn" class="p-2 text-brand-blue hover:text-brand-dark transition-colors focus:outline-none rounded-full">
+                                    <svg class="w-5 h-5 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Hamburger & Search (Toggleable) -->
+                    <div class="lg:hidden flex items-center space-x-2">
+                        
+                        <div class="relative flex items-center">
+                            <div id="mobile-search-wrapper" class="flex items-center rounded-full transition-all duration-300 bg-transparent border border-transparent">
+                                <input type="text" id="mobile-search-input" placeholder="Search..." class="w-0 transition-all duration-300 py-1.5 px-0 text-sm text-gray-800 bg-transparent focus:outline-none opacity-0 pointer-events-none rounded-l-full">
+                                <button id="mobile-search-btn" class="p-2 text-brand-blue hover:text-brand-dark transition-colors focus:outline-none rounded-full">
+                                    <svg class="w-5 h-5 font-bold" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button id="mobile-menu-btn" class="p-2 rounded-md text-brand-blue hover:bg-blue-50 transition-colors focus:outline-none">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Mobile Sidebar Drawer -->
+        <div id="mobile-sidebar" class="fixed inset-0 z-[100] hidden lg:hidden">
+            <!-- Dark Overlay -->
+            <div id="mobile-overlay" class="absolute inset-0 bg-brand-dark/40 backdrop-blur-sm sidebar-overlay opacity-0"></div>
+            
+            <!-- Sidebar Panel -->
+            <div id="sidebar-content" class="absolute inset-y-0 right-0 w-[280px] bg-white shadow-2xl sidebar-panel translate-x-full flex flex-col border-l border-gray-100">
+                
+                <!-- Sidebar Header -->
+                <div class="h-[4.5rem] bg-slate-50 border-b border-gray-200 flex items-center justify-between px-6">
+                    <span class="text-brand-blue font-bold text-lg font-clash tracking-wide">Menu</span>
+                    <button id="close-menu-btn" class="text-gray-400 hover:text-brand-blue transition-colors bg-white p-1.5 rounded-md shadow-sm border border-gray-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Sidebar Links -->
+                <div class="flex-1 overflow-y-auto py-2">
+                    <ul class="flex flex-col text-[0.9rem] text-brand-blue font-bold tracking-wide" id="mobile-dynamic-nav">
+                        
+                        <!-- Dynamic items will be injected here -->
+
+                        <!-- Mobile Dropdown: About Us (Contains Contact Us & Admin) -->
+                        <li>
+                            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center cursor-pointer hover:bg-blue-50 transition-colors" onclick="document.getElementById('mob-about').classList.toggle('hidden')">
+                                <span>About Us</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                            <ul id="mob-about" class="hidden bg-slate-50 flex-col text-[0.85rem] font-bold text-gray-600 tracking-wide uppercase">
+                                <li><a href="#" class="block px-10 py-3 border-b border-gray-100 hover:text-brand-blue transition-colors">Contact Us</a></li>
+                                <li><button onclick="openPasscodeModal()" class="w-full text-left px-10 py-3 border-b border-gray-100 hover:text-brand-blue transition-colors uppercase cursor-pointer">Admin</button></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ARTICLE RENDERING AREA -->
+        <main class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-[50vh]">
+
+            
+            <!-- Featured Layout (5 items: 1 large, 4 small) -->
+            <div id="featured-articles-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12 hidden">
+                <div id="featured-left" class="flex flex-col h-full"></div>
+                <div id="featured-right" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- Regular Layout (remaining items) -->
+            <div id="articles-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Regular articles will be rendered here -->
+            </div>
+        </main>
+
+    </div> <!-- END OF MAIN WEBSITE WRAPPER -->
+
+    <!-- SECURE PASSCODE MODAL -->
+    <div id="passcode-modal" class="fixed inset-0 bg-brand-dark/80 z-[200] hidden flex items-center justify-center backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-8 transform transition-all scale-95 opacity-0 duration-200" id="passcode-box">
+            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-6 h-6 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2 font-clash">Admin Access</h3>
+            <p class="text-sm text-gray-500 mb-6">Please enter your authorized passcode to access the website data manager.</p>
+            
+            <input type="password" id="passcode-input" class="w-full border border-gray-200 rounded-xl px-4 py-3 mb-2 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors" placeholder="Enter Passcode (Hint: 340)">
+            <div id="passcode-error" class="text-red-500 text-xs font-semibold hidden mb-4 pl-1">Incorrect passcode. Access Denied.</div>
+            
+            <div class="flex justify-end space-x-3 mt-6">
+                <button onclick="closePasscodeModal()" class="px-5 py-2.5 text-gray-600 hover:bg-gray-100 rounded-xl transition-colors text-sm font-bold">Cancel</button>
+                <button onclick="submitPasscode()" class="px-5 py-2.5 bg-brand-blue text-white rounded-xl hover:bg-brand-dark transition-colors text-sm font-bold shadow-md">Authenticate</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- HIDDEN ADMIN PAGE -->
+    <div id="admin-page" class="hidden min-h-screen bg-slate-100 flex flex-col">
+        <!-- Admin Header -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 shadow-sm">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-brand-blue rounded flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </div>
+                <h1 class="text-xl font-bold font-clash tracking-wide text-gray-800">Saramsham CMS</h1>
+            </div>
+            <button onclick="exitAdmin()" class="px-4 py-2 text-red-600 hover:bg-red-50 border border-transparent hover:border-red-100 rounded-lg text-sm font-bold transition-all flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Log Out
+            </button>
+        </header>
+        
+        <!-- Admin Content -->
+        <div class="p-6 md:p-10 max-w-[1200px] mx-auto w-full flex-1">
+            <h2 class="text-2xl font-extrabold text-brand-dark mb-2 font-clash">Dashboard Overview</h2>
+            <p class="text-gray-500 mb-8 text-sm">Welcome to the data customization portal. Select a module below to start editing content.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Data Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-50 text-brand-blue rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H14"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">Manage Articles</h3>
+                    <p class="text-xs text-gray-500">Edit, approve, or publish incoming articles across all categories.</p>
+                </div>
+                
+                <!-- Data Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">Navigation Content</h3>
+                    <p class="text-xs text-gray-500">Customize the dropdown menus and update category tags globally.</p>
+                </div>
+
+                <!-- Data Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-500 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-1">Author Data</h3>
+                    <p class="text-xs text-gray-500">Add or manage authors, their credentials, and permissions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set dates dynamically on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            
+            // Format English Date
+            const enOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            const enDateString = today.toLocaleDateString('en-GB', enOptions);
+            document.getElementById('english-date').textContent = enDateString;
+            
+            // Format Hijri Date (using Intl.DateTimeFormat with Islamic calendar)
+            try {
+                const hijriOptions = { day: 'numeric', month: 'long', year: 'numeric' };
+                const hijriFormatter = new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura', hijriOptions);
+                let hijriDateString = hijriFormatter.format(today);
+                
+                hijriDateString = hijriDateString.replace(/ AH$/, '');
+                document.getElementById('hijri-date').textContent = hijriDateString;
+            } catch (e) {
+                console.error("Browser does not support Islamic calendar formatting.");
+                document.getElementById('hijri-date').textContent = "Hijri Date Unavailable";
+            }
+        });
+
+        // Mobile Sidebar Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const sidebar = document.getElementById('mobile-sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+        const sidebarContent = document.getElementById('sidebar-content');
+
+        function openSidebar() {
+            sidebar.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                sidebarContent.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeSidebar() {
+            overlay.classList.add('opacity-0');
+            sidebarContent.classList.add('translate-x-full');
+            setTimeout(() => {
+                sidebar.classList.add('hidden');
+            }, 300);
+        }
+
+        menuBtn.addEventListener('click', openSidebar);
+        closeBtn.addEventListener('click', closeSidebar);
+        overlay.addEventListener('click', closeSidebar);
+
+        // Desktop Search Toggle Logic
+        const desktopSearchBtn = document.getElementById('desktop-search-btn');
+        const desktopSearchInput = document.getElementById('desktop-search-input');
+        const desktopSearchWrapper = document.getElementById('desktop-search-wrapper');
+        let isDesktopSearchOpen = false;
+
+        desktopSearchBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isDesktopSearchOpen = !isDesktopSearchOpen;
+            
+            if (isDesktopSearchOpen) {
+                desktopSearchWrapper.classList.remove('bg-transparent', 'border-transparent');
+                desktopSearchWrapper.classList.add('bg-slate-50', 'border-gray-200');
+                desktopSearchInput.classList.remove('w-0', 'px-0', 'opacity-0', 'pointer-events-none');
+                desktopSearchInput.classList.add('w-48', 'xl:w-64', 'pl-5', 'opacity-100', 'pointer-events-auto');
+                desktopSearchInput.focus();
+            } else {
+                desktopSearchWrapper.classList.add('bg-transparent', 'border-transparent');
+                desktopSearchWrapper.classList.remove('bg-slate-50', 'border-gray-200');
+                desktopSearchInput.classList.add('w-0', 'px-0', 'opacity-0', 'pointer-events-none');
+                desktopSearchInput.classList.remove('w-48', 'xl:w-64', 'pl-5', 'opacity-100', 'pointer-events-auto');
+            }
+        });
+        
+        // Mobile Search Toggle Logic
+        const mobileSearchBtn = document.getElementById('mobile-search-btn');
+        const mobileSearchInput = document.getElementById('mobile-search-input');
+        const mobileSearchWrapper = document.getElementById('mobile-search-wrapper');
+        let isMobileSearchOpen = false;
+
+        mobileSearchBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isMobileSearchOpen = !isMobileSearchOpen;
+            
+            if (isMobileSearchOpen) {
+                mobileSearchWrapper.classList.remove('bg-transparent', 'border-transparent');
+                mobileSearchWrapper.classList.add('bg-slate-50', 'border-gray-200');
+                mobileSearchInput.classList.remove('w-0', 'px-0', 'opacity-0', 'pointer-events-none');
+                mobileSearchInput.classList.add('w-36', 'pl-4', 'opacity-100', 'pointer-events-auto');
+                mobileSearchInput.focus();
+            } else {
+                mobileSearchWrapper.classList.add('bg-transparent', 'border-transparent');
+                mobileSearchWrapper.classList.remove('bg-slate-50', 'border-gray-200');
+                mobileSearchInput.classList.add('w-0', 'px-0', 'opacity-0', 'pointer-events-none');
+                mobileSearchInput.classList.remove('w-36', 'pl-4', 'opacity-100', 'pointer-events-auto');
+            }
+        });
+
+        // Close searches if clicking outside
+        document.addEventListener('click', (e) => {
+            if (isDesktopSearchOpen && !desktopSearchWrapper.contains(e.target)) {
+                desktopSearchBtn.click();
+            }
+            if (isMobileSearchOpen && !mobileSearchWrapper.contains(e.target)) {
+                mobileSearchBtn.click();
+            }
+        });
+
+        // ----- ADMIN PASSCODE SYSTEM -----
+        const passModal = document.getElementById('passcode-modal');
+        const passBox = document.getElementById('passcode-box');
+        const passInput = document.getElementById('passcode-input');
+        const passError = document.getElementById('passcode-error');
+        const mainSite = document.getElementById('main-site');
+        const adminPage = document.getElementById('admin-page');
+
+        function openPasscodeModal() {
+            closeSidebar(); // Ensure mobile menu hides if it's open
+            passModal.classList.remove('hidden');
+            setTimeout(() => {
+                passBox.classList.remove('scale-95', 'opacity-0');
+                passBox.classList.add('scale-100', 'opacity-100');
+                passInput.focus();
+            }, 10);
+            passInput.value = '';
+            passError.classList.add('hidden');
+            passInput.classList.remove('border-red-500', 'ring-red-500');
+        }
+
+        function closePasscodeModal() {
+            passBox.classList.remove('scale-100', 'opacity-100');
+            passBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                passModal.classList.add('hidden');
+            }, 200);
+        }
+
+        function submitPasscode() {
+            if (passInput.value === '340') {
+                closePasscodeModal();
+                window.location.href = 'admin.html';
+            } else {
+                passError.classList.remove('hidden');
+                passInput.classList.add('border-red-500', 'ring-red-500');
+                passInput.focus();
+            }
+        }
+
+        passInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                submitPasscode();
+            }
+        });
+
+        // Full Article View Logic
+        function closeFullArticle() {
+            const overlay = document.getElementById('full-article-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            document.body.style.overflow = 'auto'; // Restore scroll
+        }
+
+    </script>
+    <script type="module">
+        import { db, collection, getDocs } from './connect.js';
+
+        let allArticles = [];
+
+        window.openFullArticle = function(id) {
+            window.location.href = `fullviweEach.html?id=${id}`;
+        };
+
+        window.renderArticles = function(category = null) {
+            const container = document.getElementById('articles-container');
+            const featuredContainer = document.getElementById('featured-articles-container');
+            const featuredLeft = document.getElementById('featured-left');
+            const featuredRight = document.getElementById('featured-right');
+            
+            container.innerHTML = '';
+            featuredLeft.innerHTML = '';
+            featuredRight.innerHTML = '';
+            
+            const filtered = category 
+                ? allArticles.filter(a => a.category === category)
+                : allArticles;
+
+            if (filtered.length === 0) {
+                featuredContainer.classList.add('hidden');
+                container.innerHTML = '<p class="text-gray-500 col-span-full py-10">No articles found in this category yet.</p>';
+                return;
+            }
+
+            const featuredItems = filtered.slice(0, 5);
+            const regularItems = filtered.slice(5);
+
+            if (featuredItems.length > 0) {
+                featuredContainer.classList.remove('hidden');
+            } else {
+                featuredContainer.classList.add('hidden');
+            }
+
+            const createCard = (article, isLargeFeatured = false) => {
+                const card = document.createElement('div');
+                let dateStr = 'Recently';
+                if(article.createdAt && article.createdAt.seconds) {
+                    dateStr = new Date(article.createdAt.seconds * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+                }
+
+                if (isLargeFeatured) {
+                    card.className = "bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group cursor-pointer transform hover:-translate-y-1 h-full flex flex-col relative";
+                    card.onclick = () => window.openFullArticle(article.id);
+                    
+                    const imageHtml = article.imageUrl 
+                        ? `<div class="w-full h-72 lg:h-[400px] overflow-hidden bg-gray-100 relative">
+                                <div class="absolute top-4 left-4 bg-brand-dark/90 text-white text-[0.7rem] font-bold px-4 py-1.5 uppercase tracking-wider z-10">${article.category || 'General'}</div>
+                                <img src="${article.imageUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                           </div>`
+                        : `<div class="text-xs font-bold text-brand-blue tracking-wider uppercase mb-3 px-8 pt-8">${article.category || 'General'}</div>`;
+
+                    const hasMalayalam = /[\u0D00-\u0D7F]/.test((article.title || '') + (article.content || ''));
+                    const fontClass = hasMalayalam ? 'font-malayalam' : 'font-clash';
+                    const contentFontClass = hasMalayalam ? 'font-malayalam' : '';
+
+                    card.innerHTML = `
+                        ${imageHtml}
+                        <div class="p-8 flex flex-col flex-1 ${article.imageUrl ? 'pt-6' : ''}">
+                            <h3 class="text-2xl lg:text-3xl font-extrabold text-brand-dark mb-4 leading-snug group-hover:text-brand-blue transition-colors line-clamp-3 ${fontClass}">${article.title}</h3>
+                            <div class="flex flex-wrap items-center text-sm font-semibold text-gray-800 mb-4 space-x-3 font-sans">
+                                <span class="text-brand-blue">${article.author}</span>
+                                <span class="text-gray-300">|</span>
+                                <span class="text-gray-500 flex items-center">
+                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    ${dateStr}
+                                </span>
+                            </div>
+                            <p class="text-gray-600 text-base leading-relaxed line-clamp-3 mb-4 ${contentFontClass}">${article.content}</p>
+                        </div>
+                    `;
+                } else {
+                    card.className = "bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col cursor-pointer transform hover:-translate-y-1 h-full";
+                    card.onclick = () => window.openFullArticle(article.id);
+                    
+                    const imageHtml = article.imageUrl 
+                    ? `<div class="w-full aspect-[4/3] overflow-hidden bg-gray-100 relative">
+                            <div class="absolute top-4 left-4 bg-brand-dark/90 text-white text-[0.65rem] font-bold px-3 py-1 uppercase tracking-wider z-10 font-sans">${article.category || 'General'}</div>
+                            <img src="${article.imageUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                       </div>`
+                    : `<div class="text-xs font-bold text-brand-blue tracking-wider uppercase mb-3 px-6 pt-6 font-sans">${article.category || 'General'}</div>`;
+
+                const hasMalayalam = /[\u0D00-\u0D7F]/.test((article.title || '') + (article.content || ''));
+                const fontClass = hasMalayalam ? 'font-malayalam' : '';
+
+                card.innerHTML = `
+                    ${imageHtml}
+                    <div class="p-6 flex flex-col flex-1 ${article.imageUrl ? 'pt-5' : ''}">
+                        <h3 class="text-xl font-bold text-brand-dark mb-3 leading-snug group-hover:text-brand-blue transition-colors line-clamp-2 ${fontClass}">${article.title}</h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-3 flex-1 ${fontClass}">${article.content}</p>
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 font-sans">
+                            <span class="text-sm font-semibold text-gray-800">${article.author}</span>
+                            <span class="text-xs text-gray-500 flex items-center">
+                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    ${dateStr}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }
+                return card;
+            };
+
+            if (featuredItems.length > 0) {
+                featuredLeft.appendChild(createCard(featuredItems[0], true));
+            }
+            
+            for (let i = 1; i < featuredItems.length; i++) {
+                featuredRight.appendChild(createCard(featuredItems[i], false));
+            }
+
+            regularItems.forEach(article => {
+                container.appendChild(createCard(article, false));
+            });
+        };
+
+        async function fetchAllArticles() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "articles"));
+                allArticles = [];
+                querySnapshot.forEach(doc => {
+                    const data = doc.data();
+                    if (data.published) {
+                        allArticles.push({ id: doc.id, ...data });
+                    }
+                });
+                // Sort by date descending
+                allArticles.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                const category = urlParams.get('category');
+                if (category) {
+                    window.renderArticles(category);
+                } else {
+                    window.renderArticles();
+                }
+            } catch(e) { console.error("Error fetching articles:", e); }
+        }
+
+        async function loadNavigation() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "navigation"));
+                if (querySnapshot.empty) return;
+                
+                const items = [];
+                querySnapshot.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+
+                const topLevel = items.filter(i => i.parent === 'none');
+                const childrenMap = {};
+                items.filter(i => i.parent !== 'none').forEach(i => {
+                    if(!childrenMap[i.parent]) childrenMap[i.parent] = [];
+                    childrenMap[i.parent].push(i);
+                });
+
+                const desktopNav = document.getElementById('desktop-dynamic-nav');
+                const mobileNav = document.getElementById('mobile-dynamic-nav');
+                const desktopAboutUs = desktopNav.lastElementChild;
+                const mobileAboutUs = mobileNav.lastElementChild;
+
+                topLevel.forEach((parent, index) => {
+                    const hasChildren = childrenMap[parent.title] && childrenMap[parent.title].length > 0;
+                    
+                    // --- DESKTOP NAV ---
+                    if (!hasChildren) {
+                        const a = document.createElement('a');
+                        a.href = "#";
+                        a.className = "hover:text-brand-dark transition-colors py-2 cursor-pointer";
+                        a.textContent = parent.title;
+                        a.onclick = (e) => { e.preventDefault(); window.renderArticles(parent.title); };
+                        desktopNav.insertBefore(a, desktopAboutUs);
+                    } else {
+                        const div = document.createElement('div');
+                        div.className = "relative group py-2";
+                        
+                        const a = document.createElement('a');
+                        a.href = "#";
+                        a.className = "flex items-center hover:text-brand-dark transition-colors cursor-pointer";
+                        a.textContent = parent.title;
+                        a.onclick = (e) => e.preventDefault();
+                        
+                        const dropDiv = document.createElement('div');
+                        dropDiv.className = "dropdown-content absolute top-full left-0 bg-white shadow-lg min-w-[200px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 transform translate-y-2 group-hover:translate-y-0 rounded-lg border border-gray-100 overflow-hidden";
+                        
+                        const ul = document.createElement('ul');
+                        ul.className = "py-2 text-gray-700 capitalize font-medium text-[0.85rem] tracking-normal";
+                        
+                        childrenMap[parent.title].forEach(child => {
+                            const li = document.createElement('li');
+                            const childA = document.createElement('a');
+                            childA.href = "#";
+                            childA.className = "block px-6 py-2.5 hover:bg-slate-50 hover:text-brand-blue transition-colors cursor-pointer";
+                            childA.textContent = child.title;
+                            childA.onclick = (e) => { e.preventDefault(); window.renderArticles(child.title); };
+                            li.appendChild(childA);
+                            ul.appendChild(li);
+                        });
+                        
+                        dropDiv.appendChild(ul);
+                        div.appendChild(a);
+                        div.appendChild(dropDiv);
+                        desktopNav.insertBefore(div, desktopAboutUs);
+                    }
+
+                    // --- MOBILE NAV ---
+                    const mLi = document.createElement('li');
+                    if (!hasChildren) {
+                        const a = document.createElement('a');
+                        a.href = "#";
+                        a.className = "block px-6 py-4 border-b border-gray-100 hover:bg-blue-50 transition-colors cursor-pointer";
+                        a.textContent = parent.title;
+                        a.onclick = (e) => { e.preventDefault(); window.renderArticles(parent.title); closeSidebar(); };
+                        mLi.appendChild(a);
+                    } else {
+                        const div = document.createElement('div');
+                        div.className = "px-6 py-4 border-b border-gray-100 flex justify-between items-center cursor-pointer hover:bg-blue-50 transition-colors";
+                        div.onclick = () => document.getElementById(`mob-dyn-${index}`).classList.toggle('hidden');
+                        
+                        const span = document.createElement('span');
+                        span.textContent = parent.title;
+                        
+                        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                        svg.setAttribute("class", "w-4 h-4");
+                        svg.setAttribute("fill", "none");
+                        svg.setAttribute("stroke", "currentColor");
+                        svg.setAttribute("viewBox", "0 0 24 24");
+                        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                        path.setAttribute("stroke-linecap", "round");
+                        path.setAttribute("stroke-linejoin", "round");
+                        path.setAttribute("stroke-width", "2.5");
+                        path.setAttribute("d", "M19 9l-7 7-7-7");
+                        svg.appendChild(path);
+                        
+                        div.appendChild(span);
+                        div.appendChild(svg);
+                        
+                        const ul = document.createElement('ul');
+                        ul.id = `mob-dyn-${index}`;
+                        ul.className = "hidden bg-slate-50 flex-col text-[0.85rem] font-semibold text-gray-600 capitalize";
+                        
+                        childrenMap[parent.title].forEach(child => {
+                            const childLi = document.createElement('li');
+                            const childA = document.createElement('a');
+                            childA.href = "#";
+                            childA.className = "block px-10 py-3 border-b border-gray-100 hover:text-brand-blue transition-colors cursor-pointer";
+                            childA.textContent = child.title;
+                            childA.onclick = (e) => { e.preventDefault(); window.renderArticles(child.title); closeSidebar(); };
+                            childLi.appendChild(childA);
+                            ul.appendChild(childLi);
+                        });
+                        
+                        mLi.appendChild(div);
+                        mLi.appendChild(ul);
+                    }
+                    mobileNav.insertBefore(mLi, mobileAboutUs);
+                });
+
+            } catch(error) {
+                console.error("Error loading navigation:", error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavigation();
+            fetchAllArticles();
+        });
+    </script>
+</body>
+</html>
